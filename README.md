@@ -10,11 +10,15 @@ npm install
 npm run dev
 ```
 
-## build
+## build and deploy
+
+The site is fully prerendered (`@sveltejs/adapter-static`); `npm run build`
+writes it to `build/`, served by nginx on the VPS from `/var/www/synqueue`.
 
 ```sh
 npm run build
 npm run preview
+rsync -r --delete build/ vps:/var/www/synqueue/
 ```
 
 ## notes
